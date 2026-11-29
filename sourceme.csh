@@ -9,6 +9,8 @@ use advms_17.1
 use icadv123
 use ngspice
 use icarus
+use oss-cad-suite
+setenv PATH /opt/rh/gcc-toolset-16/root/usr/bin:${PATH}
 endif
 
 #Set module thesdk to PYTHONPATH
