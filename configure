@@ -3,6 +3,23 @@
 #a file TheSDK.config that can be included to all other shell scripts
 PYTHON="python3"
 
+#############################################################################
+# Environment preparation (kept for LSF robustness)
+#
+# TheSyDeKick defines that the environment is the local virtual environment
+# ./.venv, provisioned by 'sourceme.csh' with uv. The activation in the
+# user's shell does not propagate to LSF submission shells (bsub), so the
+# Python command written to TheSDK.config (PYL/PY/PYI used by the Makefiles)
+# points directly into .venv when it exists. This makes the simulations run
+# in the project environment even when the venv is not activated.
+#############################################################################
+if [ -x ./.venv/bin/python ]; then
+    PYTHON="$(cd "$(dirname "$0")" && pwd)/.venv/bin/python"
+fi
+
+#These are generated here, but local configurations should be done to
+#  Root TheSDK.config which is not included in Git
+
 #These are generated here, but local configurations should be done to
 #  Root TheSDK.config which is not included in Git
 cat << EOF > ./TheSDK.config
