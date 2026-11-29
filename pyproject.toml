@@ -1,0 +1,53 @@
+# TheSyDeKick environment definition.
+#
+# This file is the MASTER source of truth for the Python dependencies of
+# the TheSyDeKick template environment (.venv, managed by uv, provisioned
+# by 'sourceme.csh'). The lockfile uv.lock pins the exact resolved versions.
+#
+# requirements.txt is GENERATED from this file for backwards compatibility
+# with pip-based tooling. Do not edit it by hand:
+#   uv export --format requirements-txt --no-hashes > thesdk_helpers/shell/requirements.txt
+# Regenerate it whenever the dependencies here change.
+
+[project]
+name = "thesdk_template"
+version = "1.14"
+description = "TheSyDeKick - The System Development Kit (metapackage environment)"
+requires-python = ">=3.9"
+dependencies = [
+    "black",
+    "wheel",
+    "gnureadline",
+    "numpy>=1.26.0,<=1.26.4",
+    "numpydoc",
+    "matplotlib",
+    "joblib",
+    "scipy",
+    "pandas",
+    "sphinx",
+    "sphinx_rtd_theme",
+    "sphinxcontrib_bibtex",
+    "myst-parser",
+    "PyQt5",
+    "pyelftools",
+    "sortedcontainers",
+    "bitstring",
+    "pyyaml",
+    "python-gitlab",
+    "urllib3",
+    "psf-utils",
+    "ply",
+    "inform",
+    "quantiphy",
+    "scikit-rf",
+    "readchar",
+    "bitvector",
+    "cocotb",
+    "cocotb-test",
+    "termcolor",
+]
+
+# 'configure' only needs the dependency environment from this file; do not
+# attempt to build/install the metapackage itself as a Python package.
+[tool.uv]
+package = false
