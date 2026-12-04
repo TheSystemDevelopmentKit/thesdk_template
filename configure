@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-#This script will set up some configuration  variables to be used by TheSDK by creating 
+#This script will set up some configuration  variables to be used by TheSDK by creating
 #a file TheSDK.config that can be included to all other shell scripts
 PYTHON="python3"
 
@@ -30,13 +30,13 @@ $(if [ -z "`command -v bsub`" ]; then
     echo '#LSFSUBMISSION="bsub -K"'
     echo '#LSFINTERACTIVE="bsub -I"'
 else
-    echo 'LSFSUBMISSION="bsub -K"'
-    echo 'LSFINTERACTIVE="bsub -I"'
+    echo 'LSFSUBMISSION="bsub -q Default -K"'
+    echo 'LSFINTERACTIVE="bsub -q Default -Is -XF"'
 fi)
 
-#Variables below define the commands to be executed in Makefiles 
+#Variables below define the commands to be executed in Makefiles
 #Local (Non-LSF) python submission
-PYL="${PYTHON}" 
+PYL="${PYTHON}"
 
 #Non-interative LSF python submission
 PY="${LSFSUBMISSION} ${PYTHON}"
